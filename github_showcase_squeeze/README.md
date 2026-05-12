@@ -188,5 +188,5 @@ The methodology is fully documented in this repository (this README plus [`ARCHI
 
 ## Contact
 
-- **LinkedIn:** _(to be added)_
-- **Email:** _(to be added)_
+- **LinkedIn:** _https://www.linkedin.com/in/aymeric-faure-30536623b/_
+- **Email:** _aymerica.faure@gmail.com_

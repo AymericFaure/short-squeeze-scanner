@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Short Squeeze Scanner — sample configuration
+#  Sanitised template — replace every placeholder before running locally.
+#  In production these values are injected from GitHub repository secrets.
+# ─────────────────────────────────────────────────────────────────────
+
+# Telegram delivery (required for alerts)
+# The bot must be an administrator of the target channel/chat.
+TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN
+TELEGRAM_CHAT_ID=YOUR_CHAT_ID
+
+# LLM qualitative layer (optional — leave GEMINI_API_KEY empty to disable)
+# AI_CONVICTION_THRESHOLD: minimum conviction score (out of 10) to surface
+# the LLM verdict in the Telegram alert. CACHE_TTL_HOURS: TTL for the
+# per-ticker analysis cache, to avoid re-querying Gemini within a session.
+GEMINI_API_KEY=YOUR_API_KEY
+LLM_MODEL=gemini-2.5-flash
+AI_CONVICTION_THRESHOLD=4
+CACHE_TTL_HOURS=4
+
+# SEC EDGAR (required by SEC compliance)
+# The User-Agent header MUST include a real contact email, per SEC policy.
+# Requests without a compliant UA are rate-limited or rejected.
+SEC_USER_AGENT=YourProjectName your.email@example.com
+
+# Scoring thresholds
+# MIN_SHORT_FLOAT and MIN_DAYS_TO_COVER gate the initial Finviz screening
+# and the Pillar 1 pre-check. MIN_MARKET_CAP filters out illiquid names
+# (default 300M USD). MIN_SCORE_ALERT is the minimum total score that
+# triggers a Telegram alert. MAX_PUT_CALL_RATIO is an informational cap.
+MIN_SHORT_FLOAT=0.30
+MIN_DAYS_TO_COVER=7
+MIN_MARKET_CAP=300000000
+MIN_SCORE_ALERT=8
+MAX_PUT_CALL_RATIO=0.8
+
+# Storage
+# Path is resolved relative to the project root. The SQLite file persists
+# previous-run snapshots (Call OI, scores, signals) needed for delta
+# computations and the analyze-scan mode.
+DB_PATH=data/scanner.db
